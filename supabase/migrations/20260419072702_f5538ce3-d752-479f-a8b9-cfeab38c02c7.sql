@@ -1,0 +1,1 @@
+ALTER TABLE public.game_rooms ADD COLUMN IF NOT EXISTS board_size integer NOT NULL DEFAULT 3;

@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 245 55% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 245 50% 14%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 245 50% 14%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 195 100% 60%;
+    --primary-foreground: 245 55% 8%;
+    --primary-glow: 195 100% 70%;
+
+    --secondary: 280 80% 60%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 245 35% 22%;
+    --muted-foreground: 220 25% 75%;
+
+    --accent: 195 100% 60%;
+    --accent-foreground: 245 55% 8%;
+
+    --destructive: 340 90% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 145 70% 50%;
+    --success-foreground: 210 40% 98%;
+
+    --warning: 40 100% 60%;
+    --warning-foreground: 245 55% 8%;
+
+    --border: 245 40% 28%;
+    --input: 245 40% 22%;
+    --ring: 195 100% 60%;
+
+    --radius: 1rem;
+
+    /* Neon gradient backgrounds */
+    --gradient-game: radial-gradient(ellipse at 20% 20%, hsl(220 70% 18%) 0%, transparent 55%),
+                     radial-gradient(ellipse at 80% 80%, hsl(320 70% 18%) 0%, transparent 55%),
+                     radial-gradient(ellipse at 50% 50%, hsl(260 60% 12%) 0%, hsl(245 55% 6%) 100%);
+    --gradient-header: linear-gradient(135deg, hsl(195 100% 60%), hsl(280 80% 60%));
+
+    /* Neon button gradients */
+    --gradient-btn-primary: linear-gradient(135deg, hsl(200 100% 50%), hsl(220 100% 65%));
+    --gradient-btn-secondary: linear-gradient(135deg, hsl(280 80% 55%), hsl(320 90% 60%));
+    --gradient-btn-success: linear-gradient(135deg, hsl(145 70% 45%), hsl(160 75% 55%));
+    --gradient-btn-danger: linear-gradient(135deg, hsl(340 85% 55%), hsl(0 80% 55%));
+    --gradient-btn-warning: linear-gradient(135deg, hsl(40 100% 55%), hsl(25 100% 55%));
+    --gradient-btn-info: linear-gradient(135deg, hsl(195 100% 55%), hsl(220 100% 60%));
+    --gradient-cell: linear-gradient(135deg, hsl(245 45% 18% / 0.7), hsl(260 45% 22% / 0.7));
+
+    /* Neon glows */
+    --glow-cyan: 0 0 20px hsl(195 100% 60% / 0.5), 0 0 40px hsl(195 100% 60% / 0.25);
+    --glow-purple: 0 0 20px hsl(280 80% 60% / 0.5), 0 0 40px hsl(280 80% 60% / 0.25);
+    --glow-pink: 0 0 20px hsl(320 90% 60% / 0.5), 0 0 40px hsl(320 90% 60% / 0.25);
+    --glow-green: 0 0 20px hsl(145 70% 50% / 0.5), 0 0 40px hsl(145 70% 50% / 0.25);
+    --glow-red: 0 0 20px hsl(340 85% 55% / 0.5), 0 0 40px hsl(340 85% 55% / 0.25);
+
+    --shadow-glow: 0 0 30px hsl(195 100% 60% / 0.2);
+    --shadow-card: 0 8px 40px hsl(245 60% 4% / 0.6);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background: var(--gradient-game);
+    background-attachment: fixed;
+    min-height: 100vh;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer utilities {
+  .game-gradient { background: var(--gradient-game); }
+  .header-gradient { background: var(--gradient-header); }
+  .btn-primary-gradient { background: var(--gradient-btn-primary); }
+  .btn-secondary-gradient { background: var(--gradient-btn-secondary); }
+  .btn-success-gradient { background: var(--gradient-btn-success); }
+  .btn-danger-gradient { background: var(--gradient-btn-danger); }
+  .btn-warning-gradient { background: var(--gradient-btn-warning); }
+  .btn-info-gradient { background: var(--gradient-btn-info); }
+  .cell-gradient { background: var(--gradient-cell); }
+
+  .glow-cyan { box-shadow: var(--glow-cyan); }
+  .glow-purple { box-shadow: var(--glow-purple); }
+  .glow-pink { box-shadow: var(--glow-pink); }
+  .glow-green { box-shadow: var(--glow-green); }
+  .glow-red { box-shadow: var(--glow-red); }
+
+  .text-glow-cyan { text-shadow: 0 0 12px hsl(195 100% 70% / 0.8), 0 0 24px hsl(195 100% 60% / 0.5); }
+  .text-glow-pink { text-shadow: 0 0 12px hsl(320 90% 70% / 0.8), 0 0 24px hsl(320 90% 60% / 0.5); }
+  .text-glow {
+    text-shadow: 0 0 12px hsl(195 100% 70% / 0.7), 0 0 28px hsl(280 80% 60% / 0.5);
+  }
+
+  .card-glow { box-shadow: var(--shadow-glow), var(--shadow-card); }
+
+  .glass {
+    background: hsl(245 50% 14% / 0.55);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid hsl(195 100% 70% / 0.15);
+  }
+
+  .neon-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(195 100% 60% / 0.6), hsl(280 80% 60% / 0.6), transparent);
+  }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0); opacity: 0; }
+  70% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 10px hsl(195 100% 60% / 0.4), 0 0 20px hsl(195 100% 60% / 0.2); }
+  50% { box-shadow: 0 0 25px hsl(195 100% 60% / 0.7), 0 0 50px hsl(280 80% 60% / 0.4); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes celebrate {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.15) rotate(-4deg); }
+  50% { transform: scale(1.2) rotate(4deg); }
+  75% { transform: scale(1.15) rotate(-4deg); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes neon-flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+}
+
+.animate-pop-in {
+  animation: popIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+.animate-pulse-glow { animation: pulse-glow 2.4s ease-in-out infinite; }
+.animate-float { animation: float 3s ease-in-out infinite; }
+.animate-celebrate { animation: celebrate 0.6s ease-in-out; }
+.animate-flicker { animation: neon-flicker 3s ease-in-out infinite; }
